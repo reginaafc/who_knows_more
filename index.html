@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0e1a" />
+  <title>¿Quién sabe más de la familia? · Edición Año Nuevo</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Fondo festivo sutil de Año Nuevo -->
+  <div class="bg-decor" aria-hidden="true">
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+    <div class="bg-stars"></div>
+  </div>
+
+  <!-- Capa de confeti para el podio final -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Punto de montaje principal -->
+  <main id="app" class="app-root" aria-live="polite">
+    <div class="boot-loader">
+      <div class="spinner-gold"></div>
+      <p>Preparando la trivia familiar…</p>
+    </div>
+  </main>
+
+  <!-- Notificaciones flotantes -->
+  <div id="toast-container" class="toast-container" aria-live="assertive"></div>
+
+  <!-- Modal reutilizable de confirmación -->
+  <div id="modal-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-card glass-card">
+      <h3 id="modal-title" class="modal-title"></h3>
+      <p id="modal-message" class="modal-message"></p>
+      <div class="modal-actions">
+        <button id="modal-cancel" type="button" class="btn btn-ghost">Cancelar</button>
+        <button id="modal-confirm" type="button" class="btn btn-gold">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+    <!-- Zoom del QR para escanear fácilmente desde lejos -->
+  <div id="qr-zoom-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-label="Código QR ampliado">
+    <div class="modal-card glass-card qr-zoom-card">
+      <h3 class="modal-title">Escanea para unirte</h3>
+      <div id="qr-zoom-box" class="qr-box qr-box-lg"></div>
+      <p id="qr-zoom-url" class="form-hint" style="word-break: break-all;"></p>
+      <button id="qr-zoom-close" type="button" class="btn btn-gold btn-block">Cerrar</button>
+    </div>
+  </div>
+
+  <!-- Librería ligera para generar el código QR sin depender de una API externa -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+  <script type="module" src="app.js"></script>
+
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
